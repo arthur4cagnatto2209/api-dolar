@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cotação USD/BRL - AwesomeAPI</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif;
+    }
+    body {
+      background: #e8edf2;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background-color: #1e88e5;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 1.5em;
+      letter-spacing: 0.5px;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    section.cotacao {
+      background-color: #ffffff;
+      padding: 40px 30px;
+      border-radius: 12px;
+      width: 360px;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .valor-atual {
+      font-size: 2.3em;
+      color: #1e88e5;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    li {
+      margin: 8px 0;
+      color: #555;
+      font-size: 1em;
+    }
+    li span {
+      font-weight: bold;
+      color: #000;
+    }
+    .botao {
+      margin-top: 25px;
+      background-color: #1e88e5;
+      color: #fff;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 6px;
+      font-size: 15px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.3s;
+    }
+    .botao:hover {
+      background-color: #1976d2;
+    }
+    footer {
+      background: #1e88e5;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    Cotações de Moedas
+  </header>
+
+  <main>
+    <section class="cotacao">
+      <h2>Dólar (USD/BRL)</h2>
+      <div class="valor-atual" id="valor">R$ --,--</div>
+      <ul>
+        <li>Máximo do dia: <span id="maximo">--</span></li>
+        <li>Mínimo do dia: <span id="minimo">--</span></li>
+      </ul>
+      <button class="botao" id="atualizar">Atualizar</button>
+    </section>
+  </main>
+
+  <footer>
+    Hiroshy Ogata
+  </footer>
+
+  <script>
+    async function carregarCotacao() {
+      try {
+        const resposta = await fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL');
+        const dados = await resposta.json();
+        const dolar = dados.USDBRL;
+        document.getElementById('valor').textContent = `R$ ${parseFloat(dolar.bid).toFixed(2)}`;
+        document.getElementById('maximo').textContent = `R$ ${parseFloat(dolar.high).toFixed(2)}`;
+        document.getElementById('minimo').textContent = `R$ ${parseFloat(dolar.low).toFixed(2)}`;
+      } catch (erro) {
+        document.getElementById('valor').textContent = "Erro ao carregar";
+      }
+    }
+    document.getElementById('atualizar').addEventListener('click', carregarCotacao);
+    carregarCotacao();
+  </script>
+</body>
+</html>
